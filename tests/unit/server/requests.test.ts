@@ -17,6 +17,34 @@ describe('same-origin check', () => {
     expect(isSameOrigin(new Headers({ origin: 'null' }), app)).toBe(false);
     expect(isSameOrigin(new Headers(), app)).toBe(false);
   });
+
+  it('refuses the unencrypted version of an https address, even when the host matches', () => {
+    for (const origin of ['http://lyra.example', 'http://LYRA.example', 'http://lyra.example:80']) {
+      expect(isSameOrigin(new Headers({ origin, host: 'lyra.example' }), app), origin).toBe(false);
+    }
+    const withPort = new URL('https://lyra.example:8443');
+    const headers = new Headers({ origin: 'http://lyra.example:8443', host: 'lyra.example:8443' });
+    expect(isSameOrigin(headers, withPort)).toBe(false);
+  });
+
+  it('accepts another host only when it is the one that was asked', () => {
+    const origin = 'https://preview.example';
+    expect(isSameOrigin(new Headers({ origin, host: 'Preview.example' }), app)).toBe(true);
+    expect(isSameOrigin(new Headers({ origin, host: 'other.example' }), app)).toBe(false);
+    expect(isSameOrigin(new Headers({ origin }), app)).toBe(false);
+  });
+
+  it('works as before for an http address', () => {
+    const local = new URL('http://localhost:3000');
+    expect(isSameOrigin(new Headers({ origin: 'http://localhost:3000' }), local)).toBe(true);
+    expect(isSameOrigin(new Headers({ origin: 'https://localhost:3000', host: 'localhost:3000' }), local)).toBe(true);
+    expect(isSameOrigin(new Headers({ origin: 'http://evil.example', host: 'localhost:3000' }), local)).toBe(false);
+  });
+
+  it('asks the browser where a request without an origin came from', () => {
+    expect(isSameOrigin(new Headers({ 'sec-fetch-site': 'same-origin' }), app)).toBe(true);
+    expect(isSameOrigin(new Headers({ 'sec-fetch-site': 'cross-site' }), app)).toBe(false);
+  });
 });
 
 describe('caller address', () => {
@@ -28,6 +56,46 @@ describe('caller address', () => {
     expect(clientAddress(headers, 1)).toBe('2.2.2.2');
     expect(clientAddress(new Headers({ 'x-forwarded-for': 'nonsense' }), 1)).toBe('shared');
     expect(clientAddress(headers, 5)).toBe('shared');
+  });
+
+  const from = (address: string) => clientAddress(new Headers({ 'x-forwarded-for': `9.9.9.9, ${address}` }), 1);
+
+  it('is the same for every spelling and every host of one IPv6 /64', () => {
+    const same = [
+      '2001:db8:0:1::1',
+      '2001:0db8:0000:0001:0000:0000:0000:0001',
+      '2001:DB8:0:1::ABCD',
+      '2001:db8::1:ffff:ffff:ffff:ffff',
+      '2001:db8:0:1::192.0.2.1',
+      '2001:db8:0:1::',
+    ];
+    for (const address of same) expect(from(address), address).toBe('2001:db8:0:1::/64');
+  });
+
+  it('differs between IPv6 networks', () => {
+    const networks = ['2001:db8:0:1::1', '2001:db8:0:2::1', '2001:db8:1:1::1', '2001:db8::1', '::1', 'fe80::1'].map(from);
+    expect(new Set(networks).size).toBe(networks.length);
+    expect(networks).not.toContain('shared');
+  });
+
+  it('counts an IPv4-mapped address as its IPv4 address', () => {
+    for (const address of ['::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:cb00:7107', '::ffff:203.0.113.7%eth0']) {
+      expect(from(address), address).toBe('203.0.113.7');
+    }
+    expect(from('::ffff:203.0.113.8')).toBe('203.0.113.8');
+    expect(from('::ffff:0.0.0.1')).toBe('0.0.0.1');
+  });
+
+  it('does not change with a zone id', () => {
+    for (const address of ['fe80::1%eth0', 'fe80::1%eth1', 'fe80::2%1']) expect(from(address), address).toBe(from('fe80::1'));
+  });
+
+  it('is shared when what the proxy added is not an address', () => {
+    for (const address of ['', '2001:db8::1::2', '2001:db8:0:1', '[2001:db8::1]', '::ffff:999.0.0.1', '1.2.3.4:80', '%eth0']) {
+      expect(from(address), address).toBe('shared');
+    }
+    expect(clientAddress(new Headers(), 1)).toBe('shared');
+    expect(clientAddress(new Headers({ 'x-forwarded-for': '2001:db8::1' }), 0)).toBe('shared');
   });
 });
 
