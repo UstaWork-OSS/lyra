@@ -1,0 +1,15 @@
+.manage-view { max-width: 820px; margin: 0 auto; }
+.manage-view .card { padding: var(--space-6); }
+.manage-rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-3) var(--space-4); }
+.manage-rows dt { color: var(--color-text-muted); }
+.manage-rows dd { font-weight: 600; overflow-wrap: anywhere; }
+.manage-notice { border-radius: var(--radius-md); scroll-margin-top: 130px; }
+.manage-notice:focus { outline: none; }
+.manage-view h2 { scroll-margin-top: 130px; }
+.manage-view h2:focus { outline: none; }
+@media (max-width: 520px) {
+  .manage-view .card { padding: var(--space-4); }
+  .manage-view .cal-grid { gap: var(--space-1); }
+  .manage-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .manage-rows dt:not(:first-child) { margin-top: var(--space-3); }
+}

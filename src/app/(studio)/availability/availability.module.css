@@ -1,0 +1,37 @@
+.picker { width: 260px; max-width: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.day { display: grid; grid-template-columns: 7rem auto minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.day:last-child { border-bottom: 0; }
+.dayName { padding-top: 10px; font: 600 var(--text-base)/1.55 var(--font-body); letter-spacing: 0; }
+.switch { position: relative; appearance: none; width: 38px; height: 22px; margin: 10px 0 0; border-radius: var(--radius-pill); background: var(--color-text-subtle); cursor: pointer; transition: background var(--duration); }
+.switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform var(--duration) var(--ease); }
+.switch:checked { background: var(--color-accent); }
+.switch:checked::before { transform: translateX(16px); }
+.switch:disabled { opacity: .45; cursor: not-allowed; }
+.times { display: grid; justify-items: start; gap: var(--space-2); min-width: 0; }
+.range { display: flex; align-items: center; gap: var(--space-2); max-width: 100%; }
+.range select { width: 6.6rem; }
+.rest { padding-top: 10px; color: var(--color-text-muted); }
+.footer { justify-content: space-between; }
+.offList { padding: 0; list-style: none; }
+.off { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere; }
+.off:first-child { padding-top: 0; }
+.off:last-child { padding-bottom: 0; border-bottom: 0; }
+.resolve { grid-column: 1 / -1; }
+.resolve > div { flex: 1; }
+.resolve h2:focus { outline: none; }
+.affected { padding: 0; list-style: none; }
+.affected li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--color-border-strong); }
+@media (max-width: 640px) {
+  .affected li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .day { grid-template-columns: minmax(0, 1fr) auto; }
+  .dayName { padding-top: 0; }
+  .switch { margin-top: 0; }
+  .times { grid-column: 1 / -1; }
+  .rest { padding-top: 0; }
+}
