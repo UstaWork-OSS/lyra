@@ -1,0 +1,33 @@
+.book-steps { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+.book-steps li { border-radius: var(--radius-pill); background: var(--color-sunken); color: var(--color-text-subtle); font-size: var(--text-sm); }
+.book-steps li > * { display: block; padding: var(--space-1) var(--space-3); }
+.book-steps li[aria-current='step'] { background: var(--color-accent); color: var(--color-accent-ink); }
+.book-steps button { border: 0; border-radius: inherit; background: var(--color-accent-soft); color: var(--color-accent-text); cursor: pointer; }
+.book-steps button:hover { background: var(--color-highlight); }
+
+.book-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.card.book-main, .card.book-summary { padding: var(--space-6); }
+.book-summary { align-self: start; }
+@media (min-width: 980px) {
+  .book-layout { grid-template-columns: minmax(0, 1fr) 310px; }
+}
+.book-main h2 { scroll-margin-top: 130px; }
+.book-main h2:focus { outline: none; }
+.book-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-2); }
+.book-nav > :only-child { margin-left: auto; }
+
+.book-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); text-align: left; cursor: pointer; }
+.book-opt:hover { border-color: var(--color-border-strong); }
+.book-opt[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.book-opt > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+
+.book-row { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.book-row:last-child { border-bottom: 0; }
+.book-row dt { flex-shrink: 0; color: var(--color-text-muted); }
+.book-row dd { min-width: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.book-code { color: var(--color-accent); font-family: var(--font-mono); font-size: var(--text-2xl); overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .card.book-main, .card.book-summary { padding: var(--space-4); }
+  .book-main .cal-grid { gap: var(--space-1); }
+}

@@ -1,0 +1,39 @@
+.bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.range { margin-left: var(--space-2); font-size: var(--text-lg); }
+.filter { width: 220px; max-width: 100%; }
+.body { margin-top: var(--space-4); }
+.list { display: grid; gap: var(--space-2); padding: 0; list-style: none; }
+.visit { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); text-align: left; overflow-wrap: anywhere; }
+button.visit { cursor: pointer; }
+.off { border-style: dashed; border-color: var(--color-border-strong); background: var(--color-surface-2); }
+.time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; }
+@media (hover: hover) {
+  button.visit:hover { background: var(--color-surface-2); border-color: var(--color-border-strong); }
+}
+.week { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); gap: var(--space-2); }
+.wday { display: grid; align-content: start; gap: var(--space-2); min-width: 0; min-height: 160px; padding: var(--space-2); border-radius: var(--radius-md); background: var(--color-sunken); }
+.wday h3 { font-size: var(--text-sm); }
+.wday .visit { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-2); font-size: var(--text-xs); }
+.wday .visit :global(.badge) { justify-self: start; white-space: normal; }
+.today h3 { color: var(--color-accent-text); }
+@media (max-width: 900px) {
+  .week { grid-template-columns: minmax(0, 1fr); }
+  .wday { min-height: 0; }
+}
+@media (max-width: 820px) {
+  .visit { grid-template-columns: 64px minmax(0, 1fr); }
+  .visit :global(.badge) { grid-column: 2; justify-self: start; }
+  .wday .visit :global(.badge) { grid-column: 1; }
+}
+@media (max-width: 480px) {
+  .range { margin-left: 0; }
+  .filter { width: 100%; }
+}
+
+/* The visit's details, in the side panel. */
+.actions:global(.modal-footer) { justify-content: flex-start; }
+.details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3) var(--space-4); }
+.details dt { color: var(--color-text-muted); }
+.details dd { overflow-wrap: anywhere; }
+.note { white-space: pre-wrap; }

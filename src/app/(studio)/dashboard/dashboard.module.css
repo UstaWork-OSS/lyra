@@ -1,0 +1,19 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+@media (min-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 310px; }
+}
+.dateInput { width: auto; }
+.bars { list-style: none; padding-left: 0; height: 180px; }
+.bars > li { position: relative; }
+.bars > li > :global(.bar) { min-height: 4px; }
+.barValue { font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+.cardHead { margin-bottom: var(--space-4); }
+.gauge { display: grid; gap: var(--space-3); padding: var(--space-3) 0; text-align: center; }
+.gaugeNumber { font: 800 2rem/1.15 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.person { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
+.person:last-child { padding-bottom: 0; border-bottom: 0; }
+.people { list-style: none; padding: 0; }
+@media (max-width: 480px) {
+  .bars { gap: 6px; }
+  .barValue { font-size: .68rem; }
+}
